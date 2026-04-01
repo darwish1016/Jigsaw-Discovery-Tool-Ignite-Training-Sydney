@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jigsaw Discovery Tool | Ignite Training</title>
+
+    <style>
+        :root {
+            --white: #ffffff;
+            --blue1: #00253C;
+            --brand-red: #EC1C24;
+            --brand-red-dark: #861014;
+            --brand-green: #8DC63F;
+            --brand-orange: #F5A623;
+            --brand-teal: #00A99D;
+            --brand-purple: #7B5EA7;
+            --font: 'Futura PT', 'Trebuchet MS', sans-serif;
+            --sp-xs: 8px;
+            --sp-sm: 16px;
+            --sp-md: 24px;
+            --sp-lg: 48px;
+            --sp-xl: 80px;
+            --sp-2xl: 120px;
+            --container-pad: 20px;
+            --container-max: 1400px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font); -webkit-font-smoothing: antialiased; color: var(--blue1); overflow-x: hidden; }
+        img { display: block; max-width: 100%; }
+        a { text-decoration: none; }
+
+        .container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 var(--container-pad); position: relative; }
+
+        /* Basic Grid utility */
+        .row {
+            display: -ms-flexbox;
+            display: flex;
+            -ms-flex-wrap: wrap;
+            flex-wrap: wrap;
+            margin-right: -15px;
+            margin-left: -15px;
+        }
+        .col-sm-9 { flex: 0 0 75%; max-width: 75%; padding: 0 15px; }
+        .col-sm-12 { flex: 0 0 100%; max-width: 100%; padding: 0 15px; }
+        @media (max-width: 767px) {
+            .col-sm-9 { flex: 0 0 100%; max-width: 100%; }
+        }
+
+        /* HEADER */
+        .site-header { position: sticky; top: 0; left: 0; width: 100%; z-index: 100; padding: 18px 0; background: var(--brand-red-dark); animation: hdrDrop 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+        @keyframes hdrDrop { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-md); }
+        .site-header__logo img { height: 90px; width: auto; }
+        .header-nav { display: flex; align-items: center; gap: var(--sp-lg); flex: 1; justify-content: flex-end; }
+        .nav-list { display: flex; list-style: none; gap: var(--sp-md); align-items: center; }
+        .nav-list a { color: var(--white); font-weight: 700; font-size: 14px; letter-spacing: 0.6px; text-transform: uppercase; white-space: nowrap; position: relative; }
+        .nav-list a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--white); transition: width 0.28s ease; }
+        .nav-list a:hover::after { width: 100%; }
+        .btn-cta { display: inline-block; background: linear-gradient(90deg, rgb(196,193,0) 0%, rgb(110,110,0) 100%); color: #F1FAFD; padding: 18px 38px; border-radius: 40px; font-weight: 700; font-size: 15px; letter-spacing: 0.6px; white-space: nowrap; flex-shrink: 0; box-shadow: 0 8px 20px rgba(0,0,0,0.25); transition: all 0.3s ease; }
+        .btn-cta:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+        .hamburger { display: none; flex-direction: column; justify-content: space-between; width: 28px; height: 20px; cursor: pointer; z-index: 200; background: none; border: none; }
+        .hamburger span { display: block; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.35s ease; }
+        .mobile-overlay { position: fixed; inset: 0; background: var(--blue1); z-index: 150; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-lg); opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
+        .mobile-overlay.is-open { opacity: 1; pointer-events: all; }
+        .overlay-close { position: absolute; top: 24px; right: 24px; width: 36px; height: 36px; cursor: pointer; background: none; border: none; }
+        .overlay-close span { display: block; width: 28px; height: 2px; background: var(--white); position: absolute; }
+        .overlay-close span:first-child { transform: rotate(45deg); }
+        .overlay-close span:last-child { transform: rotate(-45deg); }
+
+        /* HERO */
+        .site-hero { background: linear-gradient(0.43deg, #EC1C24 29.74%, #861014 99.52%); min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 140px var(--container-pad) clamp(60px, 8vw, 100px); }
+        .hero-photo { position: absolute; inset: 0; background: url('https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/jigsaw-discovery-tool-training-session-dubai.jpg') center 20%/cover; opacity: .05; }
+        .hero-pattern { position: absolute; bottom: 0; left: 0; width: 100%; height: 55%; background: url('https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/jigsaw-banner-bg.png') center bottom/cover; opacity: 0.6; }
+        .hero-top { position: relative; z-index: 2; text-align: center; width: 100%; margin-bottom: var(--sp-lg); }
+        .hero-top h1 { font-size: 64px; font-weight: 500; text-transform: uppercase; color: var(--white); letter-spacing: 1px; line-height: 1.1; margin-bottom: var(--sp-md); opacity: 0; transform: translateY(30px); animation: fadeInUp 0.8s ease forwards 0.3s; }
+        .hero-top h2 { font-size: 30px; font-weight: 500; color: var(--white); letter-spacing: 0.5px; line-height: 1.3; max-width: 900px; margin: 0 auto; opacity: 0; transform: translateY(30px); animation: fadeInUp 0.8s ease forwards 0.5s; }
+        .hero-illustration { position: relative; z-index: 2; margin: 0 auto var(--sp-lg) auto; width: 360px; opacity: 0; transform: scale(0.85); animation: popIn 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.7s, illuFloat 4s ease-in-out 1.7s infinite; }
+        .hero-illustration img { width: 100%; filter: drop-shadow(0 25px 50px rgba(0,0,0,0.35)); }
+        .hero-bottom { position: relative; z-index: 2; text-align: center; max-width: 960px; width: 100%; }
+        .hero-intro-text { color: var(--white); font-size: 20px; font-weight: 400; line-height: 1.6; margin-bottom: var(--sp-lg); opacity: 0; transform: translateY(20px); }
+        .hero-intro-btns { display: flex; justify-content: center; gap: var(--sp-md); flex-wrap: wrap; opacity: 0; transform: translateY(20px); }
+        .i-btn { padding: 16px 36px; border-radius: 50px; font-weight: 500; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.3s ease; }
+        .i-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .i-btn--solid { background: var(--white); color: var(--brand-red); }
+        .i-btn--outline { background: transparent; border: 2px solid var(--white); color: var(--white); }
+        .i-btn--outline:hover { background: var(--white); color: var(--brand-red); }
+
+        /* CHALLENGES - PURE CSS PUZZLE GRIDS */
+        .challenges-section { background: var(--white); padding: var(--sp-2xl) 0; }
+        .challenges-header { text-align: center; max-width: 860px; margin: 0 auto var(--sp-xl) auto; opacity: 0; transform: translateY(20px); }
+        .challenges-header h2 { font-size: clamp(32px, 4vw, 42px); color: var(--blue1); line-height: 1.2; }
+        .challenges-layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-lg); align-items: center; }
+        .challenges-content { opacity: 0; transform: translateX(30px); }
+        .challenges-content p { font-size: 18px; line-height: 1.6; color: #4A5568; margin-bottom: var(--sp-lg); }
+        .challenges-list { display: flex; flex-direction: column; gap: 20px; list-style: none; }
+        .challenges-list li { display: flex; align-items: center; gap: 16px; font-size: 18px; font-weight: 500; color: var(--blue1); }
+        .list-num { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 8px; color: var(--white); font-size: 20px; font-weight: 800; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .bg-01 { background-color: #EC1C24; }
+        .bg-02 { background-color: #FFD500; color: #00253C !important; }
+        .bg-03 { background-color: #16A637; }
+        .bg-04 { background-color: #1755B8; }
+
+        .puzzle-wrapper { display: flex; justify-content: center; padding: 10px; opacity: 0; transform: translateX(-30px); }
+        .puzzle-grid { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 520px; aspect-ratio: 1; --tab-size: 26%; --tab-offset: -13%; }
+
+        .puzzle-piece { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 15% 12%; color: var(--white); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease; }
+        .puzzle-piece:hover { transform: scale(1.06); z-index: 20 !important; filter: drop-shadow(0 15px 25px rgba(0,0,0,0.25)); }
+        .puzzle-piece p { font-size: clamp(12px, 2vw, 15px); font-weight: 700; line-height: 1.3; margin: 0; z-index: 10; position: relative; text-transform: uppercase; color: var(--white); }
+        .piece-num { position: absolute; top: 15px; right: 18px; font-size: 22px; font-weight: 800; z-index: 10; color: var(--white); }
+        .piece-icon { width: 45px; height: 45px; margin-bottom: 12px; z-index: 10; position: relative; }
+        .piece-icon svg { width: 100%; height: 100%; stroke: var(--white); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+        .puzzle-piece::before, .puzzle-piece::after, .inner-tab { content: ''; position: absolute; width: var(--tab-size); height: var(--tab-size); border-radius: 50%; transition: inherit; }
+
+        .piece-01 { background: #EC1C24; z-index: 1; border-radius: 12px 0 0 0; }
+        .piece-02 { background: #FFD500; z-index: 2; border-radius: 0 12px 0 0; }
+        .piece-02 p { color: #00253C; }
+        .piece-02 .piece-num { color: #00253C; }
+        .piece-02 .piece-icon svg { stroke: #00253C; }
+        .piece-04 { background: #1755B8; z-index: 4; border-radius: 0 0 0 12px; }
+        .piece-03 { background: #16A637; z-index: 3; border-radius: 0 0 12px 0; }
+
+        .piece-01::before { left: var(--tab-offset); top: 50%; transform: translateY(-50%); background: inherit; }
+        .piece-01::after { top: var(--tab-offset); left: 50%; transform: translateX(-50%); background: var(--white); }
+        .piece-02::before { top: var(--tab-offset); left: 50%; transform: translateX(-50%); background: inherit; }
+        .piece-02::after { right: var(--tab-offset); top: 50%; transform: translateY(-50%); background: var(--white); }
+        .piece-02 .inner-tab-left { left: var(--tab-offset); top: 50%; transform: translateY(-50%); background: inherit; }
+        .piece-04::before { bottom: var(--tab-offset); left: 50%; transform: translateX(-50%); background: inherit; }
+        .piece-04::after { left: var(--tab-offset); top: 50%; transform: translateY(-50%); background: var(--white); }
+        .piece-04 .inner-tab-top { top: var(--tab-offset); left: 50%; transform: translateX(-50%); background: inherit; }
+        .piece-04 .inner-tab-right { right: var(--tab-offset); top: 50%; transform: translateY(-50%); background: inherit; }
+        .piece-03::before { right: var(--tab-offset); top: 50%; transform: translateY(-50%); background: inherit; }
+        .piece-03::after { bottom: var(--tab-offset); left: 50%; transform: translateX(-50%); background: var(--white); }
+        .piece-03 .inner-tab-top { top: var(--tab-offset); left: 50%; transform: translateX(-50%); background: inherit; }
+
+        /* HOW IT WORKS */
+        .jigsaw-how-it-works { position: relative; padding: 100px 0; background-color: #FAFAFB; overflow: hidden; }
+        .jigsaw-how-it-works .jigsaw-pattern-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(250,250,251,0.92), rgba(250,250,251,0.92)), url('pattern.png'); background-size: 100% 100%, 400px; background-repeat: no-repeat, repeat; z-index: 1; }
+        .jigsaw-how-it-works .container { position: relative; z-index: 2; }
+        .jigsaw-how-it-works__intro { text-align: center; max-width: 850px; margin: 0 auto 60px auto; opacity: 0; transform: translateY(20px); }
+        .jigsaw-how-it-works__intro h2 { font-size: clamp(32px, 5vw, 46px); color: var(--blue1); letter-spacing: 0.5px; font-weight: 700; margin-bottom: 20px; line-height: 1.2; }
+        .jigsaw-how-it-works__intro h3 { font-size: clamp(28px, 4vw, 36px); color: var(--blue1); font-weight: 700; margin-bottom: 20px; line-height: 1.2; }
+        .jigsaw-how-it-works__intro p { font-size: 18px; color: #4A5568; line-height: 1.6; }
+        .jigsaw-outer-circle { background-color: #FFFFFF; width: 858px; height: 858px; border-radius: 100%; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 15px 50px rgba(0,0,0,0.06); opacity: 0; transform: scale(0.95); }
+        .jigsaw-circle { width: 776px; height: 776px; border-radius: 50%; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+        .jigsaw-circle__quadrant { display: flex; flex-direction: column; padding: 50px; transition: opacity 0.3s ease; }
+        .jigsaw-circle__quadrant.q1 { background: #EC1C24; color: #ffffff; text-align: right; justify-content: end; align-items: end; }
+        .jigsaw-circle__quadrant.q2 { background: #FFD500; color: #00253C; text-align: left; justify-content: end; align-items: start; }
+        .jigsaw-circle__quadrant.q3 { background: #16A637; color: #ffffff; text-align: right; justify-content: start; align-items: end; }
+        .jigsaw-circle__quadrant.q4 { background: #1755B8; color: #ffffff; text-align: left; justify-content: start; align-items: start; }
+        .jigsaw-circle__image { width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .jigsaw-circle__image img { width: 130%; height: 130%; max-width: 130%; }
+        .q1 .jigsaw-circle__image { border-radius: 20px 20px 4px 20px; }
+        .q2 .jigsaw-circle__image { border-radius: 20px 20px 20px 4px; }
+        .q3 .jigsaw-circle__image { border-radius: 20px 4px 20px 20px; }
+        .q4 .jigsaw-circle__image { border-radius: 4px 20px 20px 20px; }
+        .jigsaw-circle__quadrant:hover .jigsaw-circle__image { transform: scale(1.05) translateY(-5px); }
+        .jigsaw-circle__text h3 { font-size: 24px; font-weight: 700; line-height: 1.2; margin-bottom: 10px; color: inherit; }
+        .jigsaw-circle__text p { font-size: 14px; line-height: 1.4; font-weight: 500; color: inherit; opacity: 0.95; margin: 0; max-width: 220px; }
+
+        /* PROCESS */
+        .process-section { position: relative; background: #f5f2ec; padding: 110px 0 100px; overflow: hidden; }
+        .process-section::before { content: ''; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Cg fill='none' stroke='%23d8d2c8' stroke-width='1.1' opacity='0.65'%3E%3Cpath d='M0 0h70c0 18 10 27 26 27s26-9 26-27h88v70c-18 0-27 10-27 26s9 26 27 26v88h-70c0-18-10-27-26-27s-26 9-26 27H0v-70c18 0 27-10 27-26S18 70 0 70V0z'/%3E%3C/g%3E%3C/svg%3E"); background-size: 280px 280px; background-repeat: repeat; opacity: 0.28; pointer-events: none; z-index: 1; }
+        .process-section .container { position: relative; z-index: 2; }
+        .process-header { text-align: center; max-width: 930px; margin: 0 auto 54px; opacity: 0; transform: translateY(20px); }
+        .process-header h2 { font-size: clamp(40px, 4.4vw, 58px); line-height: 1.06; color: var(--blue1); margin-bottom: 18px; font-weight: 800; }
+        .process-header p { font-size: 18px; line-height: 1.7; color: #25313c; max-width: 930px; margin: 0 auto; }
+        .process-grid { max-width: 1120px; margin: 0 auto; opacity: 0; transform: translateY(30px); }
+        .process-puzzle-svg-wrap { width: 100%; position: relative; }
+        .process-puzzle-svg-wrap svg { display: block; width: 100%; height: auto; overflow: visible; }
+        .jigsaw-piece { transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); transform-box: fill-box; transform-origin: center; }
+        .jigsaw-piece:hover { transform: translateY(-10px) scale(1.04); }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInLeft { to { opacity: 1; transform: translateX(0); } }
+        @keyframes fadeInRight { to { opacity: 1; transform: translateX(0); } }
+        @keyframes popIn { to { opacity: 1; transform: scale(1); } }
+        @keyframes illuFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+        .is-visible { animation: fadeInUp 0.8s ease forwards; }
+        .puzzle-wrapper.is-visible { animation: fadeInLeft 0.8s ease forwards 0.2s; }
+        .challenges-content.is-visible { animation: fadeInRight 0.8s ease forwards 0.4s; }
+        .jigsaw-outer-circle.is-visible { animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 0.2s; }
+
+        /* ============================================
+           JIGSAW GAIN SECTION
+        ============================================ */
+        .jigsaw-gain-section { padding: 90px 0 70px; background-color: #F5F0A0; overflow: hidden; }
+        .gain-intro { text-align: center; max-width: 960px; margin: 0 auto 60px; }
+        .gain-heading { font-size: clamp(28px, 3.5vw, 46px); font-weight: 900; color: var(--blue1); margin-bottom: 24px; line-height: 1.1; text-transform: uppercase; letter-spacing: 1px; }
+        .gain-subtext { font-size: 20px; line-height: 1.7; color: #2a3a47; }
+        .gain-puzzle-row { display: flex; justify-content: center; align-items: flex-start; flex-wrap: nowrap; padding: 10px 20px 50px; width: 100%; max-width: 1600px; margin: 0 auto; }
+        
+        .gain-piece-wrap { position: relative; --base-width: clamp(180px, 23vw, 320px); --overlap: -0.21; flex: 0 0 auto; z-index: 1; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: pointer; }
+        .gain-piece-wrap:nth-child(1) { width: calc(var(--base-width) * 1.235); margin-right: calc(var(--base-width) * var(--overlap)); }
+        .gain-piece-wrap:nth-child(2) { width: var(--base-width); margin-right: calc(var(--base-width) * var(--overlap)); }
+        .gain-piece-wrap:nth-child(3) { width: calc(var(--base-width) * 1.47); margin-right: calc(var(--base-width) * var(--overlap)); }
+        .gain-piece-wrap:nth-child(4) { width: var(--base-width); margin-right: 0; }
+
+        .gain-piece-wrap:hover { transform: translateY(-16px) scale(1.04); z-index: 20; }
+        .gain-piece-img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+        .gain-piece-content { position: absolute; top: 8%; height: 62%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px 10px; pointer-events: none; }
+        .gain-piece-wrap:nth-child(1) .gain-piece-content { left: 4%; width: 72%; }
+        .gain-piece-wrap:nth-child(2) .gain-piece-content { left: 10%; width: 80%; }
+        .gain-piece-wrap:nth-child(3) .gain-piece-content { left: 22%; width: 56%; }
+        .gain-piece-wrap:nth-child(4) .gain-piece-content { left: 10%; width: 80%; }
+
+        .gain-piece-content h3 { font-family: var(--font); font-size: clamp(20px, 2.2vw, 32px); font-weight: 900; color: #fff; margin-bottom: 14px; letter-spacing: 0.3px; text-transform: capitalize; line-height: 1.1; }
+        .gain-divider { width: 36px; height: 3px; background: rgba(255,255,255,0.7); border-radius: 2px; margin: 0 auto 12px; }
+        .gain-piece-content p { font-family: var(--font); font-size: clamp(13px, 1.2vw, 16px); font-weight: 600; line-height: 1.5; color: rgba(255,255,255,0.95); margin: 0; max-width: 90%; }
+        
+        .gain-piece-wrap.yellow .gain-piece-content h3 { color: var(--blue1); }
+        .gain-piece-wrap.yellow .gain-piece-content p { color: rgba(0,37,60,0.85); }
+        .gain-piece-wrap.yellow .gain-divider { background: rgba(0,37,60,0.35); }
+        .gain-bottom { text-align: center; padding-top: 10px; }
+        .gain-bottom p { font-size: clamp(17px, 2vw, 22px); font-weight: 600; color: var(--blue1); }
+        .red-text { color: #EC1C24; font-style: italic; }
+
+        /* ============================================
+           WHY JIGSAW WITH IGNITE
+        ============================================ */
+        .why-ignite-section { padding: 90px 0 80px; background: #fff; }
+        .why-intro { text-align: center; max-width: 780px; margin: 0 auto 50px; }
+        .why-heading { font-size: clamp(28px, 3.5vw, 42px); font-weight: 900; color: var(--blue1); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; line-height: 1.1; }
+        .why-subheading { font-size: 20px; font-weight: 600; color: var(--blue1); margin-bottom: 18px; }
+        .why-body { font-size: 16px; line-height: 1.7; color: #4A5568; }
+        .why-puzzle-row { display: flex; justify-content: center; align-items: flex-start; flex-wrap: nowrap; width: 100%; max-width: 1200px; margin: 0 auto 44px; gap: clamp(30px, 6vw, 80px); }
+        
+        .why-piece-wrap { position: relative; --base-width: clamp(200px, 30vw, 400px); flex: 0 0 auto; z-index: 1; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: pointer; }
+        .why-piece-wrap:nth-child(1) { width: calc(var(--base-width) * 1.235); }
+        .why-piece-wrap:nth-child(2) { width: var(--base-width); }
+        .why-piece-wrap:hover { transform: translateY(-12px) scale(1.04); z-index: 20; }
+        .why-piece-img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+        
+        .why-piece-content { position: absolute; top: 10%; height: 80%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px 20px; pointer-events: none; }
+        .why-piece-wrap:nth-child(1) .why-piece-content { left: 0%; width: 81%; } 
+        .why-piece-wrap:nth-child(2) .why-piece-content { left: 5%; width: 90%; } 
+        
+        .why-piece-content h3 { font-family: var(--font); font-size: clamp(16px, 2.2vw, 26px); font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 14px; line-height: 1.25; }
+        
+        /* FIX: Adjusted the text size and container alignment for the "Why Ignite Training" puzzle pieces */
+        .why-ignite-section .gain-piece-content { left: 12% !important; width: 76% !important; top: 15%; height: 70%; padding: 10px; }
+        .why-ignite-section .gain-piece-content h3 { font-size: clamp(14px, 1.5vw, 20px) !important; line-height: 1.4; text-transform: none !important; }
+        .why-ignite-section .gain-piece-content p { display: none !important; }        
+        
+        .why-divider { width: 40px; height: 3px; border-radius: 2px; margin: 0 auto 16px; }
+        .why-piece-content p { font-family: var(--font); font-size: clamp(13px, 1.4vw, 18px); font-weight: 600; line-height: 1.5; margin: 0; max-width: 95%; }
+        .why-piece-wrap:nth-child(1) h3, .why-piece-wrap:nth-child(1) p { color: #fff; }
+        .why-piece-wrap:nth-child(1) .why-divider { background: rgba(255,255,255,0.7); }
+        .why-piece-wrap:nth-child(2) h3, .why-piece-wrap:nth-child(2) p { color: var(--blue1); }
+        .why-piece-wrap:nth-child(2) .why-divider { background: rgba(0,37,60,0.4); }
+
+        .why-footnote { text-align: center; max-width: 680px; margin: 0 auto 20px; font-size: 15px; line-height: 1.7; color: #4A5568; }
+        .why-tagline { text-align: center; margin-bottom: 32px; font-size: clamp(18px, 2.2vw, 24px); font-weight: 700; color: var(--brand-red); font-style: italic; }
+        .why-btns { display: flex; justify-content: center; gap: var(--sp-md); flex-wrap: wrap; }
+        .i-btn--red-solid { background: var(--brand-red); color: #fff; }
+        .i-btn--red-solid:hover { background: var(--brand-red-dark); color: #fff; }
+        .i-btn--red-outline { background: transparent; border: 2px solid var(--brand-red); color: var(--brand-red); }
+        .i-btn--red-outline:hover { background: var(--brand-red); color: #fff; }
+
+        /* ============================================
+           CLIENT IMPACT & TESTIMONIALS
+        ============================================ */
+        .jigsaw-testimonial-block {
+            background-color: var(--brand-red);
+            position: relative;
+            padding: 80px 0 100px;
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        .jigsaw-testimonial-block .testimonial-block__quote {
+            position: absolute;
+            top: 0; 
+            left: -30px;
+            width: clamp(350px, 50vw, 650px);
+            opacity: 0.25; 
+            pointer-events: none;
+            z-index: 1; 
+        }
+
+        .jigsaw-testimonial-block__intro-box { margin-bottom: 50px; position: relative; z-index: 2; }
+        .jigsaw-testimonial-block__intro-box h2 { font-size: clamp(28px, 3.5vw, 36px); font-weight: 800; text-transform: uppercase; margin-bottom: 16px; letter-spacing: 0.5px; }
+        .jigsaw-testimonial-block__intro-box p { font-size: 18px; line-height: 1.6; max-width: 800px; }
+
+        .testimonial-slider { position: relative; z-index: 2; }
+        .testimonial-slider .swiper-wrapper { display: flex; gap: 30px; flex-wrap: wrap; }
+        .testimonial-slider__item { flex: 1 1 calc(33.333% - 20px); min-width: 300px; width: auto !important; margin-right: 0 !important; }
+
+        .testimonial-block.jigsaw-testimonial-block .testimonial-slider__cont { min-height: 500px; }
+
+        .testimonial-block .testimonial-slider__cont {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.4) !important;
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.01) 100%);
+            padding: 50px 40px;
+            border-radius: 10px 80px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .testimonial-slider__ratings { display: flex; list-style: none; gap: 6px; margin-bottom: 24px; padding: 0; }
+        .testimonial-slider__ratings img { width: 20px; height: auto; }
+        .testimonial-slider__cont p { font-size: 15px; line-height: 1.7; margin-bottom: 40px; flex-grow: 1; color: var(--white); }
+        .testimonial-slider__author-name { font-size: 18px; font-weight: 800; text-transform: uppercase; margin-bottom: 6px; color: var(--white); }
+        .testimonial-slider__author-designation { font-size: 14px; font-weight: 400; line-height: 1.4; color: var(--white); }
+
+        /* ============================================
+           WATCH IT IN ACTION (PARALLAX VIDEO CTA)
+        ============================================ */
+        .video-cta-section {
+            position: relative;
+            padding: 140px 0;
+            background-image: url('jigsaw-discovery-tool-complete-training-kit.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow: hidden;
+        }
+
+        .video-cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1;
+        }
+
+        .video-cta-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .video-cta-content {
+            max-width: 750px;
+        }
+
+        .video-cta-content h2 {
+            color: var(--white);
+            font-size: clamp(40px, 5vw, 64px);
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .video-cta-content p.subtitle {
+            color: var(--white);
+            font-size: clamp(20px, 2.2vw, 24px);
+            font-weight: 400;
+            margin-bottom: 35px;
+            letter-spacing: 0.5px;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .btn-play {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(90deg, rgb(196,193,0) 0%, rgb(110,110,0) 100%);
+            color: #F1FAFD;
+            font-family: var(--font);
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.6px;
+            padding: 18px 38px;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .btn-play:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+        }
+
+        .btn-play svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ============================================
+           TWO POWERFUL WAYS TO WORK WITH JIGSAW
+        ============================================ */
+        .two-ways-section {
+            position: relative;
+            padding: 100px 0;
+            background-color: #FAFAFB;
+            overflow: hidden;
+        }
+
+        .two-ways-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(250,250,251,0.92), rgba(250,250,251,0.92)), url('pattern.png');
+            background-size: 100% 100%, 400px;
+            background-repeat: no-repeat, repeat;
+            z-index: 1;
+        }
+
+        .two-ways-section .container { position: relative; z-index: 2; }
+
+        .two-ways-header { text-align: center; margin-bottom: 50px; opacity: 0; transform: translateY(20px); }
+        .two-ways-header h2 { font-size: clamp(28px, 3.5vw, 42px); font-weight: 900; color: var(--blue1); text-transform: uppercase; letter-spacing: 1px; line-height: 1.2; }
+
+        .two-ways-grid { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; }
+
+        .two-ways-card {
+            flex: 1 1 calc(50% - 15px);
+            min-width: 320px;
+            border-radius: 16px 80px 16px 80px;
+            padding: 50px 40px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .two-ways-card.card-red { background-color: var(--brand-red); }
+        .two-ways-card.card-green { background-color: #16A637; }
+
+        .two-ways-card h3 { font-size: clamp(24px, 2.5vw, 32px); font-weight: 800; margin-bottom: 20px; line-height: 1.2; }
+        .two-ways-card p { font-size: 16px; line-height: 1.6; margin-bottom: 20px; font-weight: 500; }
+
+        .two-ways-card ul { margin-bottom: 40px; padding-left: 20px; font-size: 16px; font-weight: 500; line-height: 1.6; flex-grow: 1; }
+        .two-ways-card ul li { margin-bottom: 10px; padding-left: 5px; }
+        .two-ways-card ul li::marker { color: #fff; }
+
+        .btn-outline-white {
+            border: 2px solid #fff;
+            color: #fff;
+            background: transparent;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-outline-white:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+        .card-red .btn-outline-white:hover { color: var(--brand-red); }
+        .card-green .btn-outline-white:hover { color: #16A637; }
+
+        /* ============================================
+           READY TO TRANSFORM CTA SECTION               
+        ============================================ */
+        .jigsaw-cta-section {
+            padding: 100px 20px;
+            display: flex;
+            justify-content: center;
+            background-color: #ffffff;
+        }
+
+        .cta-card {
+            background-color: var(--blue1);
+            border-radius: 16px;
+            padding: 60px 40px;
+            text-align: center;
+            max-width: 1000px;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .cta-card h2 {
+            color: var(--white);
+            font-size: clamp(32px, 4vw, 42px);
+            font-weight: 800;
+            margin: 0 0 15px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .cta-card h3 {
+            color: #FFD500;
+            font-size: clamp(20px, 2.5vw, 26px);
+            font-weight: 600;
+            margin: 0 0 25px 0;
+        }
+
+        .cta-card p {
+            color: var(--white);
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 0 0 40px 0;
+            font-weight: 400;
+        }
+
+        .cta-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background: linear-gradient(90deg, rgb(196,193,0) 0%, rgb(110,110,0) 100%);
+            color: #F1FAFD;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            border: 2px solid transparent;
+        }
+
+        .btn-cta-primary:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+            color: #fff;
+        }
+
+        .btn-cta-primary svg {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            fill: currentColor;
+        }
+
+        .btn-cta-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background-color: transparent;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-cta-outline:hover {
+            background-color: #ffffff;
+            color: var(--blue1);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        /* ============================================
+           FREQUENTLY ASKED QUESTIONS (FAQ)
+        ============================================ */
+        .faq-section { background-color: #FAFAFB; padding: 100px 0; }
+        .faq-heading { text-align: center; font-size: clamp(32px, 4vw, 42px); font-weight: 800; color: var(--blue1); text-transform: uppercase; margin-bottom: 60px; letter-spacing: 1px; opacity: 0; transform: translateY(20px); }
+        
+        .faq-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 60px; row-gap: 10px; align-items: start; }
+        
+        .faq-item { border-bottom: 1.5px solid var(--blue1); opacity: 0; transform: translateY(20px); }
+        
+        .faq-question { display: flex; align-items: flex-start; justify-content: space-between; width: 100%; background: none; border: none; padding: 24px 0; cursor: pointer; text-align: left; font-family: var(--font); color: var(--blue1); gap: 15px; outline: none; }
+        
+        .faq-question-left { display: flex; align-items: flex-start; gap: 20px; flex-grow: 1; padding-right: 20px; }
+        .faq-num { font-size: 16px; font-weight: 700; margin-top: 2px; min-width: 20px; }
+        .faq-text { font-size: 16px; font-weight: 600; line-height: 1.5; letter-spacing: 0.2px; }
+        
+        /* The Plus/Minus Toggle Icon */
+        .faq-toggle { position: relative; width: 20px; height: 20px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+        .faq-toggle::before, .faq-toggle::after { content: ''; position: absolute; background-color: var(--blue1); transition: transform 0.3s ease; }
+        .faq-toggle::before { width: 12px; height: 1.5px; } /* Horizontal line (Minus) */
+        .faq-toggle::after { width: 1.5px; height: 12px; } /* Vertical line */
+        
+        /* Active State (Turns + to -) */
+        .faq-item.active .faq-toggle::after { transform: scaleY(0); }
+        
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease-out; }
+        .faq-answer-inner { padding: 0 0 24px 40px; color: #4A5568; font-size: 15px; line-height: 1.6; font-weight: 500; }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        .site-footer {
+            background-color: var(--blue1);
+            color: var(--white);
+            padding: 80px 0 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .site-footer__texture {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+            background-size: cover;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .site-footer .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .site-footer .section-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px 40px;
+        }
+
+        .site-footer__col-1 { flex: 0 0 35%; max-width: 35%; padding: 0 15px; }
+        .site-footer__col-2 { flex: 0 0 20%; max-width: 20%; padding: 0 15px; }
+        .site-footer__col-3 { flex: 0 0 20%; max-width: 20%; padding: 0 15px; }
+        .site-footer__col-4 { flex: 0 0 25%; max-width: 25%; padding: 0 15px; }
+
+        .site-footer__logo { margin-bottom: 30px; }
+        .site-footer__logo img { max-width: 140px; }
+
+        .site-footer__contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+        
+        .site-footer__contact-icon img { width: 18px; }
+        
+        .site-footer__contact-details a { color: var(--white); transition: opacity 0.3s; line-height: 1.5; text-decoration: none;}
+        .site-footer__contact-details a:hover { opacity: 0.8; }
+
+        .site-footer__social { margin-top: 30px; }
+        .site-footer__social h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 15px; }
+        .site-footer__social-list { display: flex; gap: 10px; list-style: none; padding: 0; margin: 0; }
+        .site-footer__social-list a { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: var(--white); border-radius: 4px; transition: transform 0.3s; }
+        .site-footer__social-list a:hover { transform: translateY(-3px); }
+
+        .site-footer__trust-logo { margin-top: 30px; }
+        .site-footer__trust-logo img { max-width: 120px; }
+
+        .site-footer__header {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .site-footer__nav { list-style: none; padding: 0; margin: 0; }
+        .site-footer__nav li { margin-bottom: 15px; }
+        .site-footer__nav a { color: #E2E8F0; font-size: 15px; transition: color 0.3s; text-decoration: none; }
+        .site-footer__nav a:hover { color: var(--white); text-decoration: underline; }
+
+        .site-footer__photo { margin-bottom: 20px; }
+        .site-footer__photo img { border-radius: 4px; width: 100%; max-width: 260px; }
+
+        .site-footer__subscribe-text { display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+        .site-footer__subscribe-text h3 { font-size: 16px; font-weight: 500; line-height: 1.4; flex: 1; min-width: 150px; margin: 0; }
+        
+        .site-footer__subscribe-btn .site-btn {
+            background: #A3A800; /* Yellow to match original */
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-block;
+            transition: background 0.3s;
+            text-decoration: none;
+        }
+        .site-footer__subscribe-btn .site-btn:hover { background: #8b8f00; }
+
+        .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 30px 0; }
+
+        .site-copyright { font-size: 14px; color: #cbd5e1; }
+        .site-copyright .row { align-items: center; }
+        .site-copyright__right { text-align: right; }
+        .site-copyright__right a { color: #cbd5e1; margin-left: 20px; transition: color 0.3s; text-decoration: none;}
+        .site-copyright__right a:hover { color: var(--white); }
+
+        /* Responsive Fixes */
+        @media (max-width: 1059px) {
+            .header-nav { display: none; }
+            .hamburger { display: flex; }
+            .hero-top h1 { font-size: 48px; }
+            .hero-illustration { width: 260px; }
+            .challenges-layout { grid-template-columns: 1fr; gap: var(--sp-2xl); }
+            .puzzle-wrapper { transform: translateY(30px); animation-name: fadeInUp; }
+            .challenges-content { transform: translateY(30px); animation-name: fadeInUp; }
+            .jigsaw-outer-circle { width: 650px; height: 650px; }
+            .jigsaw-circle { width: 590px; height: 590px; }
+            .jigsaw-circle__quadrant { padding: 30px; }
+            
+            /* Footer Fixes */
+            .site-footer__col-1 { flex: 0 0 50%; max-width: 50%; margin-bottom: 40px;}
+            .site-footer__col-2 { flex: 0 0 25%; max-width: 25%; margin-bottom: 40px;}
+            .site-footer__col-3 { flex: 0 0 25%; max-width: 25%; margin-bottom: 40px;}
+            .site-footer__col-4 { flex: 0 0 100%; max-width: 100%; }
+            .site-footer__photo img { max-width: 300px; }
+        }
+
+        @media (max-width: 900px) {
+            .gain-puzzle-row { flex-wrap: wrap; gap: 20px; justify-content: center; }
+            .gain-piece-wrap { --base-width: clamp(180px, 45vw, 280px); margin-right: 0 !important; }
+            
+            .why-puzzle-row { flex-wrap: wrap; gap: 30px; justify-content: center; }
+            .why-piece-wrap { --base-width: clamp(240px, 60vw, 360px); margin-right: 0 !important; }
+
+            .testimonial-slider__item { flex: 1 1 calc(50% - 15px); }
+            
+            /* FAQ Grid Mobile Collapse */
+            .faq-grid { grid-template-columns: 1fr; column-gap: 0; }
+        }
+
+        @media (max-width: 767px) {
+            .jigsaw-how-it-works { padding: 60px 0; }
+            .puzzle-grid { max-width: 100%; }
+            .piece-num { font-size: 16px; top: 10px; right: 12px; }
+            .piece-icon { width: 30px; height: 30px; margin-bottom: 8px; }
+            .challenges-list li { font-size: 16px; align-items: flex-start; }
+            .list-num { width: 40px; height: 40px; font-size: 16px; }
+            .jigsaw-outer-circle { width: 100%; height: auto; border-radius: 24px; padding: 10px; background: transparent; box-shadow: none; }
+            .jigsaw-circle { width: 100%; height: auto; border-radius: 20px; grid-template-columns: 1fr; grid-template-rows: auto; }
+            .jigsaw-circle__quadrant { padding: 40px 20px !important; text-align: center !important; align-items: center !important; justify-content: center !important; }
+            .jigsaw-circle__image { border-radius: 16px !important; }
+            .process-section { padding: 78px 0 76px; }
+            .process-header h2 { font-size: 36px; }
+            .process-header p { font-size: 16px; }
+
+            .testimonial-slider__item { flex: 1 1 100%; }
+            
+            .jigsaw-testimonial-block .testimonial-block__quote { left: -10px; opacity: 0.1; }
+            
+            .video-cta-section { background-attachment: scroll; padding: 100px 0; text-align: center; }
+            .video-cta-content { margin: 0 auto; }
+
+            .two-ways-card { flex: 1 1 100%; }
+
+            /* CTA Section Mobile */
+            .cta-card { padding: 40px 20px; }
+            .cta-card p br { display: none; }
+            .cta-actions { flex-direction: column; gap: 15px; }
+            .btn-cta-primary, .btn-cta-outline { width: 100%; max-width: 320px; }
+
+            /* Footer Mobile */
+            .site-footer__col-1, .site-footer__col-2, .site-footer__col-3 { flex: 0 0 100%; max-width: 100%; }
+            .site-copyright__left, .site-copyright__right { text-align: center; margin-bottom: 10px; }
+            .site-copyright__right a { margin: 0 10px; }
+        }
+        @media (max-width: 479px) {
+            .hero-top h1 { font-size: 36px; }
+            .i-btn, .btn-play, .btn-outline-white { width: 100%; justify-content: center; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header" id="header">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-header__logo">
+                <a href="/"><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/logo.svg" alt="Ignite Training"></a>
+            </div>
+            <nav class="header-nav">
+                <ul class="nav-list">
+                    <li><a href="#">About Ignite Training</a></li>
+                    <li><a href="#">Client Results</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+                <a href="#" class="btn-cta">Get In Touch</a>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="mobile-overlay" id="mobileOverlay">
+    <button class="overlay-close" id="overlayClose" aria-label="Close menu"><span></span><span></span></button>
+    <ul class="nav-list" style="flex-direction: column; text-align: center;">
+        <li><a href="#" style="font-size: 1.5rem;">About Ignite Training</a></li>
+        <li><a href="#" style="font-size: 1.5rem;">Client Results</a></li>
+        <li><a href="#" style="font-size: 1.5rem;">Contact</a></li>
+    </ul>
+    <a href="#" class="btn-cta">Get In Touch</a>
+</div>
+
+<section class="site-hero">
+    <div class="hero-photo"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-top container">
+        <h1>Behavioural Profiling<br>for Teams in Sydney</h1>
+    </div>
+    <div class="hero-illustration">
+        <img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/jigsaw-logo.png" alt="Jigsaw illustration">
+    </div>
+    <div class="hero-bottom container">
+        <p class="hero-intro-text">The Jigsaw Discovery Tool helps teams understand working styles, build a shared behavioural language, and improve communication, collaboration, and day-to-day performance.</p>
+        <div class="hero-intro-btns">
+            <a href="#" class="i-btn i-btn--solid">Speak to a Consultant</a>
+            <a href="#" class="i-btn i-btn--outline">Download Brochure</a>
+        </div>
+    </div>
+</section>
+
+<section class="challenges-section">
+    <div class="container">
+        <div class="challenges-header">
+            <h2>When teams misunderstand working styles, performance suffers</h2>
+        </div>
+        <div class="challenges-layout">
+            <div class="puzzle-wrapper">
+                <div class="puzzle-grid">
+                    <div class="puzzle-piece piece-01">
+                        <span class="piece-num">01</span>
+                        <div class="piece-icon">
+                            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                        <p>Miscommunication across different working styles</p>
+                    </div>
+                    <div class="puzzle-piece piece-02">
+                        <div class="inner-tab inner-tab-left"></div>
+                        <span class="piece-num">02</span>
+                        <div class="piece-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"></path><path d="M9 21h6"></path></svg>
+                        </div>
+                        <p>Frustration, tension, and avoidable conflict</p>
+                    </div>
+                    <div class="puzzle-piece piece-04">
+                        <div class="inner-tab inner-tab-top"></div>
+                        <div class="inner-tab inner-tab-right"></div>
+                        <span class="piece-num">04</span>
+                        <div class="piece-icon">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        </div>
+                        <p>Reduced collaboration under pressure</p>
+                    </div>
+                    <div class="puzzle-piece piece-03">
+                        <div class="inner-tab inner-tab-top"></div>
+                        <span class="piece-num">03</span>
+                        <div class="piece-icon">
+                            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        </div>
+                        <p>Slower decisions and weaker team alignment</p>
+                    </div>
+                </div>
+            </div>
+            <div class="challenges-content">
+                <p>Most team friction is not caused by a lack of capability. It comes from different communication styles, behavioural preferences, and assumptions about how others work best. Without a shared language, collaboration slows down, misunderstandings increase, and everyday challenges become harder than they need to be.</p>
+                <ul class="challenges-list">
+                    <li><span class="list-num bg-01">01</span>Miscommunication across different working styles</li>
+                    <li><span class="list-num bg-02">02</span>Frustration, tension, and avoidable conflict</li>
+                    <li><span class="list-num bg-03">03</span>Slower decisions and weaker team alignment</li>
+                    <li><span class="list-num bg-04">04</span>Reduced collaboration under pressure</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="site-section jigsaw-how-it-works">
+    <div class="jigsaw-pattern-bg"></div>
+    <div class="container">
+        <div class="row"><div class="col-sm-12">
+            <div class="jigsaw-how-it-works__intro">
+                <h2>What is the Jigsaw Discovery Tool?</h2>
+                <p>The Jigsaw Discovery Tool is a behavioural profiling framework that helps teams understand how different people communicate, contribute, and work best. By creating a shared language for behaviour, it helps teams improve communication, strengthen collaboration, and apply insight more effectively in the workplace.</p>
+                <p>A memorable, visual framework for understanding how your team works.</p>
+            </div>
+        </div></div>
+        <div class="row"><div class="col-sm-12">
+            <div class="jigsaw-outer-circle">
+                <div class="jigsaw-circle">
+                    <div class="jigsaw-circle__quadrant q1">
+                        <div class="jigsaw-circle__image"><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/jigsaw-red.png" alt="Leads Boldly"></div>
+                        <div class="jigsaw-circle__text"><h3>Leads <br>Boldly</h3><p>Brings direction and <br>momentum to teams</p></div>
+                    </div>
+                    <div class="jigsaw-circle__quadrant q2">
+                        <div class="jigsaw-circle__image"><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/jigsaw-yellow.png" alt="Engages Enthusiastically"></div>
+                        <div class="jigsaw-circle__text"><h3>Engages<br>Enthusiastically</h3><p>Energises interactions <br>and builds rapport</p></div>
+                    </div>
+                    <div class="jigsaw-circle__quadrant q3">
+                        <div class="jigsaw-circle__image"><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/jigsaw-green.png" alt="Supports Collaboratively"></div>
+                        <div class="jigsaw-circle__text"><h3>Supports <br>Collaboratively</h3><p>Strengthens harmony <br>and team dynamics</p></div>
+                    </div>
+                    <div class="jigsaw-circle__quadrant q4">
+                        <div class="jigsaw-circle__image"><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/jigsaw-blue.png" alt="Thinks Strategically"></div>
+                        <div class="jigsaw-circle__text"><h3>Thinks <br>Strategically</h3><p>Explores ideas and<br>anticipates challenges</p></div>
+                    </div>
+                </div>
+            </div>
+        </div></div>
+    </div>
+</section>
+
+<section class="site-section process-section">
+    <div class="container">
+        <div class="process-header">
+            <h2>How it Works</h2>
+            <p>The Jigsaw Discovery Tool is designed to be practical, memorable, and easy to apply. Participants do not just learn about behavioural preferences, they experience the framework together and use it to improve communication, collaboration, and team effectiveness in real time.</p>
+        </div>
+        <div class="process-grid">
+            <div class="process-puzzle-svg-wrap">
+                <svg viewBox="0 0 1110 230" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;overflow:visible;">
+                    <defs><filter id="ps" x="-8%" y="-20%" width="125%" height="155%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="rgba(0,0,0,0.28)"/></filter></defs>
+                    <g class="jigsaw-piece" id="piece1" style="cursor:pointer;">
+                        <path fill-rule="evenodd" fill="#E8111A" filter="url(#ps)" d="M 22,10 Q 10,10 10,22 L 10,208 Q 10,220 22,220 L 370,220 L 370,149 A 34,34 0 1,0 370,81 L 370,10 Z"/>
+                        <text x="42" y="96" font-family="'Futura PT','Trebuchet MS',sans-serif" font-size="64" font-weight="800" fill="rgba(255,255,255,0.95)">1</text>
+                        <foreignObject x="38" y="116" width="310" height="90"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'Futura PT','Trebuchet MS',sans-serif;font-size:17px;font-weight:700;color:#fff;line-height:1.4;">Discover individual<br/>behavioural preferences</div></foreignObject>
+                    </g>
+                    <g class="jigsaw-piece" id="piece2" style="cursor:pointer;">
+                        <path fill-rule="evenodd" fill="#F2CF00" filter="url(#ps)" d="M 370,81 A 34,34 0 1,1 370,149 L 370,220 L 740,220 L 740,149 A 34,34 0 1,0 740,81 L 740,10 L 370,10 Z"/>
+                        <text x="448" y="96" font-family="'Futura PT','Trebuchet MS',sans-serif" font-size="64" font-weight="800" fill="rgba(0,37,60,0.85)">2</text>
+                        <foreignObject x="444" y="116" width="268" height="90"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'Futura PT','Trebuchet MS',sans-serif;font-size:17px;font-weight:700;color:#00253C;line-height:1.4;">Explore the framework<br/>as a team</div></foreignObject>
+                    </g>
+                    <g class="jigsaw-piece" id="piece3" style="cursor:pointer;">
+                        <path fill-rule="evenodd" fill="#1AAE35" filter="url(#ps)" d="M 740,81 A 34,34 0 1,1 740,149 L 740,220 L 1088,220 Q 1100,220 1100,208 L 1100,22 Q 1100,10 1088,10 L 740,10 Z"/>
+                        <text x="808" y="96" font-family="'Futura PT','Trebuchet MS',sans-serif" font-size="64" font-weight="800" fill="rgba(255,255,255,0.95)">3</text>
+                        <foreignObject x="804" y="116" width="278" height="90"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:'Futura PT','Trebuchet MS',sans-serif;font-size:17px;font-weight:700;color:#fff;line-height:1.4;">Apply insight to real<br/>workplace situations</div></foreignObject>
+                    </g>
+                </svg>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px; font-style: italic; color: #666; font-size: 16px; line-height: 1.6;">Unlike static profiling tools, Jigsaw gives teams a shared framework they can actively use together in the moment.</div>
+    </div>
+</section>
+
+<section class="jigsaw-gain-section">
+    <div class="container">
+        <div class="gain-intro">
+            <h2 class="gain-heading">What Teams Gain with Jigsaw</h2>
+            <p class="gain-subtext">With the Jigsaw Discovery Tool, teams build self-awareness, improve collaboration, and turn behavioural insight into practical action. It creates a shared language that makes communication more effective and teamwork easier to navigate.</p>
+        </div>
+    </div>
+
+    <div class="gain-puzzle-row">
+
+        <div class="gain-piece-wrap">
+            <img class="gain-piece-img" src="jigsaw-pattern-red.png" alt="Memorable">
+            <div class="gain-piece-content">
+                <h3>Memorable</h3>
+                <div class="gain-divider"></div>
+                <p>Insight is experienced, not just explained</p>
+            </div>
+        </div>
+
+        <div class="gain-piece-wrap">
+            <img class="gain-piece-img" src="jigsaw-pattern-green.png" alt="Immediate">
+            <div class="gain-piece-content">
+                <h3>Immediate</h3>
+                <div class="gain-divider"></div>
+                <p>Teams can apply the framework in real time</p>
+            </div>
+        </div>
+
+        <div class="gain-piece-wrap">
+            <img class="gain-piece-img" src="jigsaw-pattern-blue.png" alt="Practical">
+            <div class="gain-piece-content">
+                <h3>Practical</h3>
+                <div class="gain-divider"></div>
+                <p>The learning connects directly to day-to-day work</p>
+            </div>
+        </div>
+
+        <div class="gain-piece-wrap yellow">
+            <img class="gain-piece-img" src="jigsaw-pattern-yellow.png" alt="Actionable">
+            <div class="gain-piece-content">
+                <h3>Actionable</h3>
+                <div class="gain-divider"></div>
+                <p>Participants leave with strategies they can use straight away</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="container">
+        <div class="gain-bottom">
+            <p>The learning sticks because participants <span class="red-text">experience</span> it.</p>
+        </div>
+    </div>
+</section>
+
+<section class="why-ignite-section">
+    <div class="container">
+        <div class="why-intro">
+            <h2 class="why-heading">Why Ignite Training?</h2>
+            <p class="why-body">Ignite delivers the Jigsaw Discovery Tool as more than a stand-alone profiling exercise. It is used as part of a practical, facilitated team experience that helps people understand each other better, communicate more effectively, and apply insight in real workplace situations.</p>
+        </div>
+    </div>
+    
+    <div class="gain-puzzle-row" style="gap: 60px;">
+        <div class="gain-piece-wrap">
+            <img class="gain-piece-img" src="jigsaw-pattern-red.png" alt="Practical and professionally facilitated">
+            <div class="gain-piece-content">
+                <h3>Practical and professionally facilitated</h3>
+            </div>
+        </div>
+
+        <div class="gain-piece-wrap">
+            <img class="gain-piece-img" src="jigsaw-pattern-green.png" alt="Built around real team dynamics and workplace application">
+            <div class="gain-piece-content">
+                <h3>Built around real team dynamics and workplace application</h3>
+            </div>
+        </div>
+
+        <div class="gain-piece-wrap">
+            <img class="gain-piece-img" src="jigsaw-pattern-blue.png" alt="Designed to turn insight into action, not just awareness">
+            <div class="gain-piece-content">
+                <h3>Designed to turn insight into action, not just awareness</h3>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="why-footnote">
+            <p><strong>Built for impact, backed by science.</strong> With over a century of psychological and neuroscience research behind it, the Jigsaw Discovery Tool is designed to be memorable, interactive, and directly applicable to today's workplace challenges.</p>
+        </div>
+        <div class="why-tagline"><p>Treat people how <strong>THEY</strong> want to be treated.</p></div>
+        <div class="why-btns">
+            <a href="#" class="i-btn i-btn--red-solid">Download Brochure</a>
+            <a href="#" class="i-btn i-btn--red-outline">Book Consultation</a>
+        </div>
+    </div>
+</section>
+
+<div class="site-section testimonial-block jigsaw-testimonial-block">
+    <div class="container">
+        <div class="testimonial-block__quote">
+            <img src="white-quote.svg" alt="Quote">
+        </div>
+        
+        <div class="row">
+            <div class="col-sm-9 jigsaw-testimonial-block__intro-box">
+                <h2 class="is-visible">Client Impact & Testimonials</h2>
+                <p class="is-visible">The Jigsaw Discovery Tool helps teams build shared understanding, improve communication, and apply insight in a practical way.</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="testimonial-slider">
+                    <div class="swiper-wrapper">
+                        
+                        <div class="swiper-slide testimonial-slider__item is-visible">
+                            <div class="testimonial-slider__cont">
+                                <ul class="testimonial-slider__ratings">
+                                    <li><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/star.svg" alt="Star"></li>
+                                    <li><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/star.svg" alt="Star"></li>
+                                    <li><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/star.svg" alt="Star"></li>
+                                    <li><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/star.svg" alt="Star"></li>
+                                    <li><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/star.svg" alt="Star"></li>
+                                </ul>
+                                <p>I’ve been a fan of the Jigsaw Discovery Tool since I was first introduced to it over 10 years ago, and I’ve brought it into several organisations across the region since then. Every time, I’m reminded just how powerful it is for building self-awareness, surfacing unconscious bias, and helping teams genuinely value behavioural differences. What makes Jigsaw so impactful is its simplicity—it delivers deep insight in a way that’s unthreatening, engaging, and incredibly easy to apply in the workplace.</p>
+                                <div class="testimonial-slider__author">
+                                    <div class="testimonial-slider__author-name">Tracy Al Saidi</div>
+                                    <div class="testimonial-slider__author-designation">Regional Head of Talent, Gulf Insurance Group<br>(formerly AXA Gulf)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide testimonial-slider__item is-visible">
+                            <div class="testimonial-slider__cont">
+                                <ul class="testimonial-slider__ratings">
+                                    <li><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/star.svg" alt="Star"></li>
+                                    <li><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/star.svg" alt="Star"></li>
+                                    <li><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/star.svg" alt="Star"></li>
+                                    <li><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/star.svg" alt="Star"></li>
+                                    <li><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/star.svg" alt="Star"></li>
+                                </ul>
+                                <p>Such a fun and interactive session! Jigsaw gave us the chance to create our own behavioural profiles and observe others build theirs in real time—the results were surprising and genuinely eye-opening. It’s an essential tool for any Learning and Development team looking to build self-awareness and boost collaboration. We finally understand how people work—and how to work better together.</p>
+                                <div class="testimonial-slider__author">
+                                    <div class="testimonial-slider__author-name">Marta Arias</div>
+                                    <div class="testimonial-slider__author-designation">Learning & Development Specialist, Air Arabia</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide testimonial-slider__item is-visible">
+                            <div class="testimonial-slider__cont">
+                                <ul class="testimonial-slider__ratings">
+                                    <li><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/star.svg" alt="Star"></li>
+                                    <li><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/star.svg" alt="Star"></li>
+                                    <li><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/star.svg" alt="Star"></li>
+                                    <li><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/star.svg" alt="Star"></li>
+                                    <li><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/star.svg" alt="Star"></li>
+                                </ul>
+                                <p>Such a fun and interactive session! Jigsaw gave us the chance to create our own behavioural profiles and observe others build theirs in real time—the results were surprising and genuinely eye-opening. It’s an essential tool for any Learning and Development team looking to build self-awareness and boost collaboration. We finally understand how people work—and how to work better together.</p>
+                                <div class="testimonial-slider__author">
+                                    <div class="testimonial-slider__author-name">Marta Arias</div>
+                                    <div class="testimonial-slider__author-designation">Learning & Development Specialist, Air Arabia</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="video-cta-section">
+    <div class="container">
+        <div class="video-cta-content">
+            <h2 class="is-visible">Watch It in Action</h2>
+            <p class="subtitle is-visible">Hear directly from the teams and facilitators who have experienced the Jigsaw Discovery Tool in action.</p>
+            <a href="#" class="btn-play is-visible">
+                <svg viewBox="0 0 24 24">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Watch the experience
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="two-ways-section">
+    <div class="two-ways-pattern"></div>
+    <div class="container">
+        <div class="two-ways-header is-visible">
+            <h2>Two Ways to Work with Ignite</h2>
+        </div>
+        
+        <div class="two-ways-grid">
+            
+            <div class="two-ways-card card-red is-visible">
+                <h3>Direct Delivery by Ignite</h3>
+                <p>We deliver the Jigsaw Discovery Tool directly to your teams as a facilitated experience. This<br>can be followed by additional modules or follow-on applications depending on your goals.</p>
+                <ul>
+                    <li>Jigsaw for leadership</li>
+                    <li>Jigsaw for stress management</li>
+                </ul>
+                <a href="#" class="btn-outline-white">Talk to Us About Delivery</a>
+            </div>
+
+            <div class="two-ways-card card-green is-visible" style="transition-delay: 0.2s;">
+                <h3>Internal Certification via Train-the-Trainer</h3>
+                <p>We train and certify internal team members to deliver the Jigsaw Discovery Tool within your<br>organisation, giving you a scalable internal route with ongoing support.</p>
+                <ul>
+                    <li>Full certification and onboarding support</li>
+                    <li>Annual material subscription</li>
+                    <li>Ongoing facilitator support and updates</li>
+                </ul>
+                <a href="#" class="btn-outline-white">Become a Certified Jigsaw Partner</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="jigsaw-cta-section">
+    <div class="cta-card is-visible">
+        <h2>Ready to bring Jigsaw to your team?</h2>
+        <h3>Talk to Us About a Jigsaw Discovery Workshop</h3>
+        <p>Get in touch to explore how the Jigsaw Discovery Tool can help your team communicate<br>better, collaborate more effectively, and perform at a higher level</p>
+        
+        <div class="cta-actions">
+            <a href="#" class="btn-cta-primary">
+                <svg viewBox="0 0 20 20">
+                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                </svg>
+                Speak to a Consultant
+            </a>
+            <a href="#" class="btn-cta-outline">Download Brochure</a>
+            <a href="#" class="btn-cta-outline">Request A Demo</a>
+        </div>
+    </div>
+</section>
+
+<section class="faq-section">
+    <div class="container">
+        <h2 class="faq-heading is-visible">Frequently Asked Questions</h2>
+        
+        <div class="faq-grid">
+            
+            <div class="faq-item is-visible">
+                <button class="faq-question">
+                    <div class="faq-question-left">
+                        <span class="faq-num">01</span>
+                        <span class="faq-text">What is the Jigsaw Discovery Tool?</span>
+                    </div>
+                    <span class="faq-toggle"></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        The Jigsaw Discovery Tool is a behavioural profiling framework that helps teams understand how different people communicate, contribute, and work best. It creates a shared language for behaviour that improves communication, collaboration, and team performance.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item is-visible" style="transition-delay: 0.1s;">
+                <button class="faq-question">
+                    <div class="faq-question-left">
+                        <span class="faq-num">02</span>
+                        <span class="faq-text">Who is this workshop for?</span>
+                    </div>
+                    <span class="faq-toggle"></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Jigsaw is suitable for leadership teams, functional teams, project teams, and cross-functional groups. It is particularly useful where teams need stronger communication, greater self-awareness, and better day-to-day collaboration.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item is-visible" style="transition-delay: 0.2s;">
+                <button class="faq-question">
+                    <div class="faq-question-left">
+                        <span class="faq-num">03</span>
+                        <span class="faq-text">Can the workshop be delivered in Sydney?</span>
+                    </div>
+                    <span class="faq-toggle"></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Yes. The Jigsaw Discovery Tool can be delivered for teams in Sydney and more broadly across Australia, depending on your requirements.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item is-visible" style="transition-delay: 0.3s;">
+                <button class="faq-question">
+                    <div class="faq-question-left">
+                        <span class="faq-num">04</span>
+                        <span class="faq-text">Can the content be tailored to our team?</span>
+                    </div>
+                    <span class="faq-toggle"></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Yes. The workshop can be tailored to your team context, goals, and the outcomes you want to focus on.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item is-visible" style="transition-delay: 0.4s;">
+                <button class="faq-question">
+                    <div class="faq-question-left">
+                        <span class="faq-num">05</span>
+                        <span class="faq-text">How long does the session take?</span>
+                    </div>
+                    <span class="faq-toggle"></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Delivery format can vary depending on the size of the group, objectives, and how the tool is being used. We can recommend the most suitable approach based on your requirements.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item is-visible" style="transition-delay: 0.5s;">
+                <button class="faq-question">
+                    <div class="faq-question-left">
+                        <span class="faq-num">06</span>
+                        <span class="faq-text">How is Jigsaw different from other profiling tools?</span>
+                    </div>
+                    <span class="faq-toggle"></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Jigsaw is designed to be practical, visual, and easy to apply. Rather than leaving insight as a static profile, it helps teams use a shared framework together in real time.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item is-visible" style="transition-delay: 0.6s;">
+                <button class="faq-question">
+                    <div class="faq-question-left">
+                        <span class="faq-num">07</span>
+                        <span class="faq-text">Can we certify internal facilitators to use Jigsaw?</span>
+                    </div>
+                    <span class="faq-toggle"></span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Yes. Ignite also offers a Train-the-Trainer route for organisations that want to build internal capability and deliver the tool within their own teams.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer id="footer" class="site-footer site-section">
+    <div class="container">
+        <div class="row section-row">
+            <div class="site-footer__col-1">
+                <div class="site-footer__logo">
+                    <a href="/"><img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/logo.svg" alt="Ignite Training"></a>
+                </div>
+                <div class="site-footer__contact-info">
+                    <div class="site-footer__contact-info-item">
+                        <div class="site-footer__contact-icon">
+                            <img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/icons/mail.svg" alt="Email">
+                        </div>
+                        <div class="site-footer__contact-details">
+                            <a href="mailto:info@ignitetraining.com" target="_blank">info@ignitetraining.com</a>
+                        </div>
+                    </div>
+                    <div class="site-footer__contact-info-item">
+                        <div class="site-footer__contact-icon">
+                            <img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/icons/phone.svg" alt="Phone">
+                        </div>
+                        <div class="site-footer__contact-details">
+                            <a href="tel:+97148786144" target="_blank">+971 4 878 6144</a>
+                        </div>
+                    </div>
+                    <div class="site-footer__contact-info-item">
+                        <div class="site-footer__contact-icon">
+                            <img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/icons/location.svg" alt="Location">
+                        </div>
+                        <div class="site-footer__contact-details">
+                            <a href="https://maps.app.goo.gl/2QuNM9JLHZTkXiJj8" target="_blank">Office 609, Dusseldorf Business Point, Al Barsha 1, Dubai, UAE</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="site-footer__social">
+                    <h3>Follow Us Online</h3>
+                    <ul class="site-footer__social-list">
+                        <li>
+                            <a href="https://www.facebook.com/igniteyourteam" target="_blank">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g clip-path="url(#clip0_146_9208)">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M22.6667 0H1.33333C0.533333 0 0 0.533333 0 1.33333V22.6667C0 23.3333 0.533333 24 1.33333 24H12.8V14.6667H9.73333V11.0667H12.8V8.4C12.8 5.33333 14.6667 3.6 17.4667 3.6C18.8 3.6 19.8667 3.73333 20.2667 3.73333V6.93333H18.4C16.9333 6.93333 16.6667 7.6 16.6667 8.66667V10.9333H20.2667L19.7333 14.6667H16.6667V24H22.6667C23.3333 24 24 23.4667 24 22.6667V1.33333C24 0.533333 23.4667 0 22.6667 0Z" fill="#000000"></path>
+                                    </g>
+                                    <defs>
+                                        <clipPath id="clip0_146_9208">
+                                            <rect width="24" height="24" fill="white"></rect>
+                                        </clipPath>
+                                    </defs>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://x.com/igniteyourteam" target="_blank">
+                                <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g clip-path="url(#clip0_71_49)">
+                                        <path d="M12.4999 8.89306L20.3189 0H18.4667L11.6746 7.72014L6.2538 0H0L8.1991 11.6753L0 20.9999H1.8522L9.0202 12.8455L14.7462 20.9999H21M2.5207 1.36666H5.3662L18.4653 19.7004H15.6191" fill="black"></path>
+                                    </g>
+                                    <defs>
+                                        <clipPath id="clip0_71_49">
+                                            <rect width="21" height="21" fill="white"></rect>
+                                        </clipPath>
+                                    </defs>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/igniteyourteam" target="_blank">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g clip-path="url(#clip0_146_9220)">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12.3333 7.25488C9.64859 7.25488 7.47217 9.4039 7.47217 12.0549C7.47217 14.7059 9.64859 16.8549 12.3333 16.8549C15.018 16.8549 17.1944 14.7059 17.1944 12.0549C17.1944 9.4039 15.018 7.25488 12.3333 7.25488Z" fill="#000000"></path>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M19.9296 6.23998C18.9865 6.23998 18.2219 5.48501 18.2219 4.55377C18.2219 3.62243 18.9865 2.86752 19.9296 2.86752C20.8727 2.86752 21.6372 3.62243 21.6372 4.55377C21.6372 5.48501 20.8727 6.23998 19.9296 6.23998ZM12.3331 19.2705C8.29722 19.2705 5.02549 16.0399 5.02549 12.0547C5.02549 8.06948 8.29722 4.83881 12.3331 4.83881C16.3691 4.83881 19.6409 8.06948 19.6409 12.0547C19.6409 16.0399 16.3691 19.2705 12.3331 19.2705ZM23.9169 6.37647C23.8536 5.00648 23.6217 4.26239 23.4269 3.76723C23.1687 3.11138 22.8603 2.64329 22.3623 2.15154C21.8644 1.65984 21.3903 1.35529 20.7261 1.10038C20.2246 0.907997 19.4711 0.67908 18.0836 0.616552C16.583 0.548947 16.1329 0.534668 12.3331 0.534668C8.5334 0.534668 8.0833 0.548947 6.58272 0.616552C5.19524 0.67908 4.44173 0.907997 3.94027 1.10038C3.27602 1.35529 2.80196 1.65984 2.30395 2.15159C1.806 2.64329 1.49763 3.11138 1.23947 3.76723C1.04459 4.26239 0.812754 5.00648 0.74943 6.37652C0.680965 7.85824 0.666504 8.30263 0.666504 12.0547C0.666504 15.8067 0.680965 16.2512 0.74943 17.7329C0.812754 19.1029 1.04459 19.8469 1.23947 20.342C1.49763 20.998 1.806 21.4661 2.30401 21.9578C2.80196 22.4496 3.27602 22.754 3.94027 23.009C4.44173 23.2013 5.19524 23.4303 6.58272 23.4928C8.08313 23.5604 8.53312 23.5747 12.3331 23.5747C16.1332 23.5747 16.5833 23.5604 18.0836 23.4928C19.4711 23.4303 20.2246 23.2013 20.7261 23.009C21.3903 22.754 21.8644 22.4496 22.3623 21.9578C22.8603 21.4661 23.1687 20.998 23.4269 20.342C23.6217 19.8469 23.8536 19.1029 23.9169 17.7328C23.9853 16.2512 23.9998 15.8067 23.9998 12.0547C23.9998 8.30263 23.9853 7.85824 23.9169 6.37647Z" fill="#000000"></path>
+                                    </g>
+                                    <defs>
+                                        <clipPath id="clip0_146_9220">
+                                            <rect width="23.3333" height="24" fill="white" transform="translate(0.666504)"></rect>
+                                        </clipPath>
+                                    </defs>
+                                </svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/company/ignite-training/" target="_blank">
+                                <svg width="27" height="24" viewBox="0 0 27 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g clip-path="url(#clip0_146_9215)">
+                                        <path d="M25.9328 14.6174V23.8385H20.5154V15.2305C20.5154 13.0664 19.7342 11.5955 17.7738 11.5955C16.2748 11.5955 15.3906 12.5913 14.9955 13.5497C14.8537 13.8949 14.8103 14.3782 14.8103 14.8553V23.8375H9.39803C9.39803 23.8375 9.47082 9.26394 9.39803 7.75448H14.8116V10.034C14.8041 10.0529 14.7884 10.0685 14.7809 10.0891H14.8116V10.034C15.5348 8.93857 16.8158 7.3772 19.6931 7.3772C23.2643 7.3772 25.9328 9.67559 25.9328 14.6174ZM3.73111 0C1.87939 0 0.666504 1.19961 0.666504 2.78165C0.666504 4.32117 1.84352 5.56128 3.66149 5.56128H3.69425C5.58699 5.56128 6.75992 4.32117 6.75992 2.78165C6.72299 1.19961 5.58726 0 3.73111 0ZM0.98982 23.8385H6.4041V7.7535H0.98982V23.8385Z" fill="#000000"></path>
+                                    </g>
+                                    <defs>
+                                        <clipPath id="clip0_146_9215">
+                                            <rect width="26" height="24" fill="white" transform="translate(0.666504)"></rect>
+                                        </clipPath>
+                                    </defs>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="site-footer__trust-logo">
+                    <a href="#">
+                        <img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/trust-pilot-logo.png" alt="trust pilot">
+                    </a>
+                </div>
+            </div>
+            
+            <div class="site-footer__col-2">
+                <h3 class="site-footer__header">About Us</h3>
+                <ul class="site-footer__nav">
+                    <li><a href="/solutions/">Our Approach</a></li>
+                    <li><a href="/our-results/">Client Success</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="/about-ignite-training/">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="/gallery/">Media</a></li>
+                    <li><a href="#">Newsletter Archive</a></li>
+                </ul>
+            </div>
+            
+            <div class="site-footer__col-3">
+                <h3 class="site-footer__header">Services</h3>
+                <ul class="site-footer__nav">
+                    <li><a href="/solutions/soft-skills-training/">Ignite Your People</a></li>
+                    <li><a href="/solutions/team-building/">Ignite Your Team</a></li>
+                    <li><a href="/solutions/leadership-training/">Ignite Your Leaders</a></li>
+                    <li><a href="/solutions/sales-training/">Ignite Your Sales</a></li>
+                </ul>
+            </div>
+            
+            <div class="site-footer__col-4">
+                <div class="site-footer__photo">
+                    <img src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/insight.jpg" alt="Insight">
+                </div>
+                <div class="site-footer__subscribe-text">
+                    <h3>Quarterly insights to fuel your people strategy.</h3>
+                    <div class="site-footer__subscribe-btn">
+                        <a href="#" class="site-btn">Subscribe</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="site-copyright">
+            <div class="row">
+                <div class="col-sm-12">
+                    <hr class="footer-divider">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-7">
+                    <div class="site-copyright__left">
+                        <p>© Copyright 2026. Ignite Human Resources Consultancies LLC. All Rights Reserved.</p>
+                    </div>
+                </div>
+                <div class="col-sm-5">
+                    <div class="site-copyright__right">
+                        <p>
+                            <a href="#">Privacy Policy</a> 
+                            <a href="#">Terms of Use</a> 
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="site-footer__texture" style="background-image: url(https://ignitetraining.com/wp-content/themes/ignitetraining/src/img/ignite-footer-texture.png)"></div>
+</footer>
+
+
+<div id="call-calendar" class="popup-form calendar-popup" style="display: none;">
+<iframe src="https://api.leadconnectorhq.com/widget/booking/4HU9k3dBNTrwUSDTgLvg" style="width: 100%; border: none; overflow: auto; opacity: 1; visibility: visible; pointer-events: auto; display: block; height: 5px;" scrolling="yes" id="4HU9k3dBNTrwUSDTgLvg_1767094606997" data-initial-iframe-hidden="true" data-unique-id-mapped="true" data-iframe-resizer-initialized="true"></iframe>
+</div>
+
+<script src="https://link.msgsndr.com/js/form_embed.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js" integrity="sha512-uURl+ZXMBrF4AwGaWmEetzrd+J5/8NRkWAvJx5sbPSSuOb0bZLqf+tOzniObO00BjHa/dD7gub9oCGMLPQHtQA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js" integrity="sha512-Ysw1DcK1P+uYLqprEAzNQJP+J4hTx4t/3X2nbVwszao8wD+9afLjBQYjz7Uk4ADP+Er++mJoScI42ueGtQOzEA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/js/nextparticle.min.js"></script>
+<script src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/js/09-wow.min.js"></script>
+<script src="https://ignitetraining.com/wp-content/themes/ignitetraining/src/js/main.js"></script>
+
+<script>
+    // Hamburger Menu Logic
+    const hamburger = document.getElementById('hamburger');
+    const overlay = document.getElementById('mobileOverlay');
+    const overlayClose = document.getElementById('overlayClose');
+    hamburger.addEventListener('click', () => { overlay.classList.add('is-open'); document.body.style.overflow = 'hidden'; });
+    overlayClose.addEventListener('click', () => { overlay.classList.remove('is-open'); document.body.style.overflow = ''; });
+    
+    // Scroll Intersection Observer for Animations
+    const observer = new IntersectionObserver((entries) => { 
+        entries.forEach((e) => { 
+            if (e.isIntersecting) {
+                e.target.classList.add('is-visible'); 
+            }
+        }); 
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.hero-intro-text, .hero-intro-btns, .challenges-header, .puzzle-wrapper, .challenges-content, .jigsaw-how-it-works__intro, .jigsaw-outer-circle, .process-header, .process-grid, .jigsaw-testimonial-block__intro-box h2, .jigsaw-testimonial-block__intro-box p, .testimonial-slider__item, .video-cta-content h2, .video-cta-content p, .btn-play, .two-ways-header, .two-ways-card, .faq-heading, .faq-item, .cta-card').forEach((el) => observer.observe(el));
+
+    // FAQ Accordion Logic
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+        const questionBtn = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+
+        questionBtn.addEventListener('click', () => {
+            const isActive = item.classList.contains('active');
+
+            // Toggle current FAQ
+            if (!isActive) {
+                item.classList.add('active');
+                answer.style.maxHeight = answer.scrollHeight + "px";
+            } else {
+                item.classList.remove('active');
+                answer.style.maxHeight = null;
+            }
+        });
+    });
+</script>
+</body>
+</html>
